@@ -1056,7 +1056,7 @@ class MeshRasterizer(torch.nn.Module):
         self, 
         cameras:Union[List[Camera], Camera]=None,
         raster_settings:RasterizationSettings=None,
-        use_opengl=True,
+        use_opengl=False,
     ):
         super().__init__()
         
@@ -1274,7 +1274,7 @@ class ScalableMeshRenderer(torch.nn.Module):
         use_antialiasing:bool=True,
         return_pix_to_face:bool=False,
         check_errors:bool=True,
-        max_triangles_in_batch:int=2**22  # Reduced from 2**24 to avoid subtriangle overflow
+        max_triangles_in_batch:int=8000000  # Reduced from 2**24 to avoid subtriangle overflow
     ):
         n_passes = (mesh.faces.shape[0] + max_triangles_in_batch - 1) // max_triangles_in_batch
         
