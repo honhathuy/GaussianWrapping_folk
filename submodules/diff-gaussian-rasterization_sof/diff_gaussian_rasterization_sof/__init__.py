@@ -11,7 +11,7 @@
 
 import json
 import dacite
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from typing import NamedTuple
 import torch.nn as nn
 import torch
@@ -230,7 +230,7 @@ class SortQueueSizes:
 
 @dataclass
 class SortSettings:
-    queue_sizes : SortQueueSizes = SortQueueSizes()
+    queue_sizes : SortQueueSizes = field(default_factory=SortQueueSizes)
     sort_mode : SortMode = SortMode.GLOBAL
     sort_order : GlobalSortOrder = GlobalSortOrder.Z_DEPTH
     
