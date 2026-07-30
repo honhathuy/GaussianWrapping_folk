@@ -263,9 +263,9 @@ class MeshingSettings:
 
 @dataclass
 class ExtendedSettings:
-    sort_settings : SortSettings = SortSettings()
-    culling_settings : CullingSettings = CullingSettings()
-    meshing_settings : MeshingSettings = MeshingSettings()
+    sort_settings : SortSettings = field(default_factory=SortSettings)
+    culling_settings : CullingSettings = field(default_factory=CullingSettings)
+    meshing_settings : MeshingSettings = field(default_factory=MeshingSettings)
     load_balancing : bool = False
     proper_ewa_scaling : bool = False
     exact_depth : bool = True

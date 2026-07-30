@@ -1,7 +1,20 @@
-#adopted from https://github.com/autonomousvision/gaussian-opacity-fields/blob/main/extract_mesh.py
 from typing import List
 import numpy as np
 import torch
+import sys
+import torch.utils.cpp_extension
+
+# Patch torch cpp_extension.load to register dynamic modules in sys.modules
+_original_load = torch.utils.cpp_extension.load
+def _patched_load(*args, **kwargs):
+    module = _original_load(*args, **kwargs)
+    if module is not None:
+        name = kwargs.get('name') or (args[0] if len(args) > 0 else None)
+        if name:
+            sys.modules[name] = module
+    return module
+torch.utils.cpp_extension.load = _patched_load
+
 from functools import partial
 from scene import Scene
 import os
